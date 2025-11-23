@@ -7,10 +7,10 @@ import { globalErrorHandling } from "./utils/response.js";
 import cors from "cors";
 import morgan from "morgan";
 import helmet from "helmet";
-import dotenv from "dotenv";
 import path from "path";
 import { tokenCronTask } from "./utils/cronJop/token.cronJop.js";
-dotenv.config({ path: path.join('./src/config/.env.dev') });
+import dotenv from "dotenv";
+dotenv.config({ path: path.join('.env') });
 
 async function bootstrap() {
 
