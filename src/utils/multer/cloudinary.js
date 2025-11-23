@@ -23,9 +23,6 @@ export const uploadFiles = async ({ files = [], path = "general" } = {}) => {
         const { public_id, secure_url } = await uploadFile({ file, path })
         attachments.push({ public_id, secure_url })
     }
-
-    console.log({ attachments });
-
     return attachments
 }
 

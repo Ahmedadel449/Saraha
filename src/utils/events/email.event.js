@@ -4,7 +4,6 @@ import { sendEmail } from "../email/send.email.js";
 export const emailEvent = new EventEmitter();
 
 emailEvent.on("sendConfirmEmail", async (data) => {
-
     const result = await sendEmail(data).catch((err) => {
         console.log("Error occurred while sending email:", err);
     })

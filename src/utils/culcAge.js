@@ -1,12 +1,10 @@
 export function calculateAge(birthDate) {
-    // Parse the birth date
+
     const birth = new Date(birthDate);
     const today = new Date();
-    
-    // Calculate the difference in years
+
     let age = today.getFullYear() - birth.getFullYear();
-    
-    // Adjust if birthday hasn't occurred yet this year
+
     const monthDiff = today.getMonth() - birth.getMonth();
     if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
         age--;
@@ -26,7 +24,6 @@ export function calculateAgeDetails(birthDate) {
         age--;
     }
     
-    // Optional: Calculate months and days since last birthday
     const lastBirthday = new Date(today.getFullYear(), birth.getMonth(), birth.getDate());
     if (today < lastBirthday) {
         lastBirthday.setFullYear(lastBirthday.getFullYear() - 1);
@@ -38,10 +35,7 @@ export function calculateAgeDetails(birthDate) {
     return {
         years: age,
         months: monthDiff < 0 ? 12 + monthDiff : monthDiff,
-        days: dayDiff < 0 ? 0 : dayDiff // Simplified day calculation
+        days: dayDiff < 0 ? 0 : dayDiff 
     };
 }
 
-// Usage
-// const ageDetails = calculateAge("2001-03-12"); 
-// console.log(`You are ${ageDetails} years`);

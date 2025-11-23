@@ -1,5 +1,4 @@
 
-// mongodb+srv://ahmed:123456Ahmed@test.0zokfyo.mongodb.net/sarahahApp
 export const asyncHandler = (fn) => {
   return async (req, res, next) => {
     await fn(req, res, next).catch((error) => {

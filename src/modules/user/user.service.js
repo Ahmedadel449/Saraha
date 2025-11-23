@@ -15,8 +15,6 @@ export const profile = asyncHandler(
   async (req, res, next) => {
     const user = await userModel.findById(req.user._id).populate({ path: 'messages', select: "_id content attachments senderId " }).select("-password -role");
     req.user.phone = await decryptEncription({ cipher: req.user.phone })
-    // console.log(req.user);
-
     return successResponse({ res, message: "done", data: user });
   }
 )
@@ -61,52 +59,9 @@ export const updataProfile = asyncHandler(
   }
 )
 
-//local file upload
-// export const profileImage = asyncHandler(
-//   async (req, res, next) => {
-//     // console.log({file : req.file});
-
-
-//     await userModel.findOneAndUpdate(
-//       { _id: req.user._id },
-//       {
-//         $set: { picture: req.file.finalPath },
-//         $inc: { __v: 1 }
-//       }
-//     )
-//     return successResponse({ res, message: "done" })
-
-//   }
-// )
-
-//local file upload
-// export const profileCoverImage = asyncHandler(
-//   async (req, res, next) => {
-
-//     let coverImagesPaths = [];
-//     for (const file of req.files) {
-//       coverImagesPaths.push(file.finalPath);
-//     }
-//     console.log({files : req.files , coverImagesPaths});
-
-
-//     await userModel.findOneAndUpdate(
-//       { _id: req.user._id },
-//       {
-//         $set: { cover: coverImagesPaths },
-//         $inc: { __v: 1 }
-//       }
-//     )
-//     return successResponse({ res, message: "done" })
-
-//   }
-// )
-
 //cloud file upload
 export const profileImage = asyncHandler(
   async (req, res, next) => {
-    // console.log({file : req.file});  
-
     const cloudUpload = await uploadFile({ file: req.file, path: `user/${req.user._id}` });
     const user = await userModel.findOneAndUpdate(
       { _id: req.user._id },
@@ -290,8 +245,6 @@ export const sendPasswordOTP = asyncHandler(
     })
 
     return successResponse({ res, message: "done" })
-
-
   }
 )
 
@@ -364,27 +317,5 @@ export const logout = asyncHandler(
     }])
 
     return successResponse({ res, message: "done" })
-  }
-)
-
-//for test
-export const mongo = asyncHandler(
-  async (req, res, next) => {
-
-    const id = req.params.id
-
-    console.log(id);
-
-    const user = await userModel.updateOne({ _id: id },
-      {
-        $set: req.body,
-
-      },
-      {
-
-      }
-    )
-
-    return successResponse({ res, message: "done", data: user });
   }
 )

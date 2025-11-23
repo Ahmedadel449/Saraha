@@ -32,9 +32,7 @@ export const generalFields = {
 
 export const validation = (schema) => {
     return asyncHandler(
-        async (req, res, next) => {
-            // console.log({file:req.file});
-            
+        async (req, res, next) => {       
             let validationErrors = [];
             for (const key of Object.keys(schema)) {
                 const validationResult = schema[key].validate(req[key], { abortEarly: false });
@@ -44,7 +42,6 @@ export const validation = (schema) => {
             }
             if (validationErrors.length) {
                 return res.status(404).json({ validationErrors });
-                // return next(new Error(validationErrors, { cause: 404 }));
             }
             return next()
         }

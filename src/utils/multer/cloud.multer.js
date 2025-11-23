@@ -16,7 +16,6 @@ export function cloudFileUpload({ fileValidation = [] } = {}) {
     const storage = multer.diskStorage({})
 
     const fileFilter = function (req, file, callback) {
-        // console.log({Mfile:file});
         if (!fileValidation.includes(file.mimetype)) {
             return callback(new Error("invalid file type", { cause: 400 }), false);
         }

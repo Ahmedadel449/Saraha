@@ -194,16 +194,14 @@ export const getNewAccessToken = asyncHandler(async (req, res, next) => {
   });
 });
 
-//google auth
+//--------------google auth---------------
 
   //helper methods
 async function verify(idToken) {
   const client = new OAuth2Client();
   const ticket = await client.verifyIdToken({
     idToken,
-    audience: process.env.WEB_CLIENT_ID.split(','),  // Specify the WEB_CLIENT_ID of the app that accesses the backend
-    // Or, if multiple clients access the backend:
-    //[WEB_CLIENT_ID_1, WEB_CLIENT_ID_2, WEB_CLIENT_ID_3]
+    audience: process.env.WEB_CLIENT_ID.split(','), 
   });
   const payload = ticket.getPayload();
   const userid = payload['sub'];
@@ -261,22 +259,3 @@ export const loginWithGmail = asyncHandler(
     return successResponse({ res, message: "done", status: 200, data })
   }
 )
-
-/* "payload": {
-            "iss": "https://accounts.google.com",
-            "azp": "667756195008-rjssr54kfttckansc29g536supr67c6v.apps.googleusercontent.com",
-            "aud": "667756195008-rjssr54kfttckansc29g536supr67c6v.apps.googleusercontent.com",
-            "sub": "109932130295091737234",
-            "email": "ahmedadel845414@gmail.com",
-            "email_verified": true,
-            "nbf": 1753818109,
-            "name": "ahmed adel",
-            "picture": "https://lh3.googleusercontent.com/a/ACg8ocKPwABVN00MBRcD6apq0fFNNmig2-xIQtFoxPfPlXah04fNRclY=s96-c",
-            "given_name": "ahmed",
-            "family_name": "adel",
-            "iat": 1753818409,
-            "exp": 1753822009,
-            "jti": "3e96a96a1fab6625f64b579b5cb2f981aee8d107"
-        }
-
-*/

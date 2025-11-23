@@ -23,13 +23,13 @@ export const sendEmail = async ({
     });
 
     const info = await transporter.sendMail({
-        from: `"Sarahah✌️" <${from}>`,
-        to, //i can sent to multiple emails using , between emails or array of string emails
-        cc, //"example email" // if i need to mention email
-        bcc, //"example email" // if i need to mention email but not saw by others
+        from: `"Saraha App" <${from}>`,
+        to, 
+        cc, 
+        bcc, 
         subject,
-        text, // plain‑text body
-        html: htmlBody(otp,sub), // HTML body
+        text, 
+        html: htmlBody(otp,sub), 
         attachments,
     });
     console.log("Message sent:", info.messageId);

@@ -7,7 +7,6 @@ import { validation } from "../../middleware/validation.middleware.js";
 import { authentication } from "../../middleware/authentication.middleware.js";
 const router = Router({
     caseSensitive: true,
-    // strict: true //used to distinguish /route and /route/
 });
 
 router.post("/:receiverId",

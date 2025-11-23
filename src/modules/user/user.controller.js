@@ -29,7 +29,6 @@ router.get(
     userService.shareProfile
 );
 
-
 router.patch("/",
     validation(userValidation.updateProfile),
     authentication(),
@@ -67,13 +66,6 @@ router.patch("/resetPassword",
     validation(userValidation.resetPassword),
     userService.resetPassword)
 
-    //local file upload
-// router.patch("/image",
-//     authentication(),
-//     localFileUpload({ customPath: "user", fileValidation: fileValidators.image }).single('attachment'), //multer is responsible for handling multipart/form-data to convert it from buffer to file
-//     validation(userValidation.profileImage),
-//     userService.profileImage
-// )
 
 //cloud file upload
 router.patch("/image",
@@ -91,10 +83,5 @@ router.patch("/coverImage",
 )
 
 router.post("/logout", authentication(), userService.logout)
-
-
-router.post("/mongo/:id", userService.mongo)
-
-
 
 export default router;

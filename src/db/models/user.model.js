@@ -98,6 +98,7 @@ const userSchema = new mongoose.Schema(
     strict: false
   }
 );
+
 userSchema.virtual("fullName").set(function (value) {
   const [firstName, lastName] = value?.split(" ") || [];
   this.set({ firstName, lastName })
@@ -110,5 +111,6 @@ userSchema.virtual('messages', {
   foreignField: 'receiverId',
   ref:'Message'
 })
+
 export const userModel = mongoose.models.User || mongoose.model("User", userSchema);
 userModel.syncIndexes()

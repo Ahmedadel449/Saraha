@@ -28,8 +28,6 @@ export const sendMessage = asyncHandler(
             senderId: req.user?._id,
         })
 
-
-
         return successResponse({ res, message: "message sent successfully" })
     }
 )
@@ -37,17 +35,12 @@ export const sendMessage = asyncHandler(
 export const getMessage = asyncHandler(
     async (req, res, next) => {
 
-
         const messageId = req.params.messageId;
-
         const message = await MessageModel.findOne({
             _id: messageId,
             receiverId: req.user._id,
-            freezedAt: { $exists: false },
-
+            freezedAt: { $exists: false }
         })
-
-
 
         return successResponse({ res, data: message })
     }
@@ -61,8 +54,6 @@ export const listMessages = asyncHandler(
             receiverId: req.user._id,
             freezedAt: { $exists: false },
         })
-
-
 
         return successResponse({ res, data: messages })
     }
@@ -100,6 +91,7 @@ export const freezeMessage = asyncHandler(
 
 export const restoreMessage = asyncHandler(
     async (req, res, next) => {
+
         const { messageId } = req.params
 
         const message = await MessageModel.findOne({
@@ -109,7 +101,6 @@ export const restoreMessage = asyncHandler(
         if (!message && req.user.role !== roleEnum.admin) {
             return next(new Error("not authorized account", { cause: 403 }));
         }
-
 
         const updatedMessage = await MessageModel.updateOne(
             {
@@ -125,6 +116,5 @@ export const restoreMessage = asyncHandler(
 
         return updatedMessage.matchedCount ? successResponse({ res, message: "done", data: updatedMessage })
             : next(new Error("message not freezed", { cause: 404 }));
-
     }
 )

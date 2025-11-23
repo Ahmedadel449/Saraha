@@ -6,8 +6,6 @@ import { decodedToken, getSignatures, tokenKeyEnum, tokenTypeEnum, verifyToken }
 export const authentication = ({ tokenType = tokenTypeEnum.access } = {}) => {
 
     return asyncHandler(async (req, res, next) => {
-
-        
         const {user , decoded} = await decodedToken({ authorization: req.headers.authorization, next, tokenType });
         req.user = user
         req.decoded = decoded
